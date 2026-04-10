@@ -183,3 +183,12 @@ inner JOIN Pagamento ON Locacao.idPagamento = Pagamento.idPagamento
 WHERE Pagamento.estado = 'Pendente'
 GROUP BY Cliente.idCliente
 ORDER BY Cliente.nome ASC;
+
+SELECT modelo, marca from Veiculo
+LEFT JOIN LocacaoVeiculo ON Veiculo.idVeiculo = LocacaoVeiculo.idVeiculo
+WHERE LocacaoVeiculo.idVeiculo IS NULL;
+
+select modelo, marca, sum(manutencao.custo) as custo from veiculo
+left join manutencao on veiculo.idveiculo = manutencao.idVeiculo
+where manutencao.custo is not null
+group by veiculo.idVeiculo;
